@@ -2,11 +2,6 @@ package ex2;
 
 import java.util.*;
 
-/* Bad smells:
-* 1. Long method
-* 2. Code duplication
-* */
-
 public class Configuration {
 	public int interval;
 
@@ -14,14 +9,18 @@ public class Configuration {
 
 	public int departure;
 
+	// Rewritten all the exception messages
 	public void load(Properties props) throws ConfigurationException {
+		// Long Method - extracted the process of reading the values of parameters to a method
 		HashMap<String, Integer> propertiesValues = loadProperties(props, new String[]{"interval", "duration", "departure"});
 
+		// Extracted the checking if the values are all positive to a method
 		positiveValuesCheck(propertiesValues);
 
-		if (!isDivisibleBy(propertiesValues.get("duration"), propertiesValues.get("interval"))) throw new ConfigurationException();
-		if (!isDivisibleBy(propertiesValues.get("departure"), propertiesValues.get("interval"))) throw new ConfigurationException();
+		if (!isDivisibleBy(propertiesValues.get("duration"), propertiesValues.get("interval"))) throw new ConfigurationException("Duration must be divisible by the interval");
+		if (!isDivisibleBy(propertiesValues.get("departure"), propertiesValues.get("interval"))) throw new ConfigurationException("Departure must be divisible by the interval");
 
+		// Moved the field assignment to the very end, after all the checks
 		interval = propertiesValues.get("interval");
 		duration = propertiesValues.get("duration");
 		departure = propertiesValues.get("departure");

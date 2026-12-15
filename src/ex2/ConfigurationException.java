@@ -1,13 +1,17 @@
 package ex2;
 
-public class ConfigurationException extends Exception {
+/* Bad smells:
+* 1. Speculative generality
+* */
 
-	private static final long serialVersionUID = 1L;
+public class ConfigurationException extends Exception {
+	//Removed unused variable
 
 	public ConfigurationException() {
 		super();
 	}
 
+	//Removed redundant constructors
 	public ConfigurationException(String arg0) {
 		super(arg0);
 	}

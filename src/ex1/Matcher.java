@@ -1,15 +1,10 @@
 package ex1;
 
-/* Bad smells:
-* 1. Long method, Long parameter list - extracted clip and withinTolerance methods,
-* extracted the clipLimit and delta fields (Changed the signature of the match method)
-* 2. Method changes the passed value even though the name suggests it is read only
-* */
-
 public class Matcher {
 	private int clipLimit;
 	private int delta;
 
+	//Removed unnecessary comments
     public Matcher(int clipLimit, int delta) {
         this.clipLimit = clipLimit;
         this.delta = delta;
