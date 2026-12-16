@@ -2,6 +2,8 @@ package ex5;
 
 import org.junit.Test;
 
+import static org.junit.Assert.assertEquals;
+
 public class CsvWriterTest {
 
 	@Test
@@ -27,6 +29,15 @@ public class CsvWriterTest {
 		// """","embedded "" quotes","multiple """""" quotes"""""
 		// "mixed commas, and ""quotes""",simple field
 
-		writer.write(lines);
+		String expected = String.join(System.lineSeparator(),
+				"",
+				"only one field",
+				"two,fields",
+				",contents,several words included",
+				"\",\",\"embedded , commas, included\",\"trailing comma,\"",
+				"\"\"\"\",\"embedded \"\" quotes\",\"multiple \"\"\"\"\"\" quotes\"\"\"\"\"",
+				"\"mixed commas, and \"\"quotes\"\"\",simple field") + System.lineSeparator();
+
+		assertEquals(expected, writer.format(lines));
 	}
 }

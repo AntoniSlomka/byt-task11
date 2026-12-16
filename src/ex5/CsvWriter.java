@@ -1,44 +1,36 @@
 package ex5;
 
+import java.util.StringJoiner;
+
 public class CsvWriter {
-	public CsvWriter() {
-	}
 
 	public void write(String[][] lines) {
-		for (int i = 0; i < lines.length; i++)
-			writeLine(lines[i]);
+		System.out.print(format(lines));
 	}
 
-	private void writeLine(String[] fields) {
-		if (fields.length == 0)
-			System.out.println();
-		else {
-			writeField(fields[0]);
-
-			for (int i = 1; i < fields.length; i++) {
-				System.out.print(",");
-				writeField(fields[i]);
-			}
-			System.out.println();
-		}
+	public String format(String[][] lines) {
+		StringBuilder sb = new StringBuilder();
+		for (String[] fields : lines)
+			sb.append(formatLine(fields)).append(System.lineSeparator());
+		return sb.toString();
 	}
 
-	private void writeField(String field) {
-		if (field.indexOf(',') != -1 || field.indexOf('\"') != -1)
-			writeQuoted(field);
-		else
-			System.out.print(field);
+	private String formatLine(String[] fields) {
+		StringJoiner line = new StringJoiner(",");
+		for (String field : fields)
+			line.add(formatField(field));
+		return line.toString();
 	}
 
-	private void writeQuoted(String field) {
-		System.out.print('\"');
-		for (int i = 0; i < field.length(); i++) {
-			char c = field.charAt(i);
-			if (c == '\"')
-				System.out.print("\"\"");
-			else
-				System.out.print(c);
-		}
-		System.out.print('\"');
+	private String formatField(String field) {
+		return needsQuoting(field) ? quote(field) : field;
+	}
+
+	private boolean needsQuoting(String field) {
+		return field.contains(",") || field.contains("\"");
+	}
+
+	private String quote(String field) {
+		return "\"" + field.replace("\"", "\"\"") + "\"";
 	}
 }
