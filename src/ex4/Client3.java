@@ -3,16 +3,9 @@ package ex4;
 import java.io.*;
 
 
-public class Client3 {
-	
-	public static void display(Writer out, Person person) throws IOException {
-		out.write(person.last);
-		out.write(", ");
-		out.write(person.first);
-		if (person.middle != null) {
-			out.write(" ");
-			out.write(person.middle);
-		}
-	}
+public class Client3 extends PersonWriter {
 
+	public void writePerson(Writer out, Person person) throws IOException {
+		out.write(person.formalName());
+	}
 }

@@ -1,10 +1,8 @@
 package ex4;
 
-public class Client4 {
+public class Client4 extends PersonFormatter {
 
-	public static String toString(Person person) {
-		return person.last + ", " + person.first
-				+ ((person.middle == null) ? "" : " " + person.middle);
+	public String formatPerson(Person person) {
+		return person.formalName();
 	}
-
 }

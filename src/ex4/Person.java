@@ -12,4 +12,15 @@ public class Person {
 		this.first = first;
 		this.middle = middle;
 	}
+	// Moved the formatting of the strings from the client classes to the Person class
+	public String fullName() {
+		return first + middlePart(" ", "") + " " + last;
+	}
+	public String formalName() {
+		return last + ", " + first + middlePart(" ", "");
+	}
+
+	private String middlePart(String before, String after) {
+		return middle == null ? "" : before + middle + after;
+	}
 }
